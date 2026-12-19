@@ -1124,3 +1124,33 @@ html.topic-page body{
   padding:0.3rem 0.5rem;
 }
 .book-modal-close:hover{ color:var(--color-ink); }
+
+/* mobile-touch-patch */
+/* ==========================================================================
+   TOUCH & SMALL SCREENS - the graph takes the finger instead of scrolling,
+   and grows to fill the width of a phone
+   ========================================================================== */
+.panel:not(.open){ box-shadow:none; }   /* no shadow strip at the right edge while closed */
+
+.graph{
+  touch-action:none;
+  -webkit-tap-highlight-color:transparent;
+  -webkit-user-select:none;
+  user-select:none;
+}
+
+@media (max-width:700px){
+  .graph{
+    width:min(92vw, 62vh);
+    height:min(92vw, 62vh);
+  }
+  .subnet-stage .graph{
+    width:min(90vw, 60vh);
+    height:min(90vw, 60vh);
+  }
+  .subnet-stage{ min-height:auto; padding:1rem 0 3rem; }
+  .site-header{ top:1.2rem; left:1.2rem; }
+  .hint{ left:1.2rem; right:1.2rem; bottom:3.4rem; }
+  .corner-nav{ left:1.2rem; right:auto; bottom:1.4rem; }
+  .panel{ width:min(380px, 88vw); padding:2.4rem 1.6rem; }
+}

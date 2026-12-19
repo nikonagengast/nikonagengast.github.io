@@ -10,9 +10,10 @@
   const FILLER_R = 5;         // base radius, empty nodes
   const TOPIC_R  = 7;         // base radius, topic nodes
 
-  const LENS_RADIUS   = 150;  // px — how far the mouse's "zoom" reaches
+  const LENS_RADIUS   = Math.round(Math.max(100, Math.min(150, Math.min(window.innerWidth, window.innerHeight) * 0.32)));  // px — how far the mouse's "zoom" reaches
   const FILLER_MAX_SCALE = 2.4;
-  const TOPIC_MAX_SCALE  = 4.4;
+  const SMALL_SCREEN = window.innerWidth < 700;   // phones: calmer zoom, readable labels
+  const TOPIC_MAX_SCALE  = SMALL_SCREEN ? 2.8 : 4.4;
   const REST_OPACITY  = 0.18; // far from mouse: light, transparent
   const FULL_OPACITY  = 1;    // right under the mouse: dense, real colour
 
@@ -268,7 +269,9 @@
 
       if(n.isTopic){
         n.labelEl.style.opacity = eased;
-        n.labelEl.style.fontSize = (0.75 + eased * 0.85) + 'rem';
+        n.labelEl.style.fontSize = SMALL_SCREEN
+          ? ((0.8 + eased * 0.45) / scaleVal).toFixed(3) + 'rem'   // about 0.8-1.25rem on screen
+          : (0.75 + eased * 0.85) + 'rem';
       }
     });
 
@@ -290,17 +293,69 @@
     }
   }
 
-  graph.addEventListener('mousemove', (e)=>{
+  /* mobile-touch-patch */
+  // mouse: the lens follows the pointer and disappears when it leaves.
+  // touch: the lens follows the finger, stays after lifting it, and a tap
+  // on or near a topic opens its panel.
+  const TAP_RADIUS = 46;          // px around the finger that counts as hitting a topic
+  let downX = 0, downY = 0, moved = false, tapTopic = null;
+
+  function lensFromEvent(e){
     const rect = graph.getBoundingClientRect();
     mouseX = e.clientX - rect.left;
     mouseY = e.clientY - rect.top;
     scheduleLens();
+  }
+
+  graph.addEventListener('pointermove', (e)=>{
+    if(e.pointerType !== 'mouse'){
+      if(Math.hypot(e.clientX - downX, e.clientY - downY) > 10) moved = true;
+    }
+    lensFromEvent(e);
   });
 
-  graph.addEventListener('mouseleave', ()=>{
+  graph.addEventListener('pointerdown', (e)=>{
+    downX = e.clientX; downY = e.clientY; moved = false;
+    if(e.pointerType !== 'mouse') lensFromEvent(e);
+  });
+
+  graph.addEventListener('pointerup', (e)=>{
+    tapTopic = null;
+    if(e.pointerType === 'mouse' || moved) return;
+    const rect = graph.getBoundingClientRect();
+    const x = e.clientX - rect.left, y = e.clientY - rect.top;
+    let best = null, bestD = TAP_RADIUS;
+    nodes.forEach(n=>{
+      if(!n.isTopic) return;
+      const d = Math.hypot(n.x - x, n.y - y);
+      if(d < bestD){ bestD = d; best = n; }
+    });
+    tapTopic = best;              // opened on the click that follows, so that
+  });                             // this same tap cannot close it again
+
+  graph.addEventListener('click', ()=>{
+    if(tapTopic){ openPanel(tapTopic); tapTopic = null; }
+  });
+
+  graph.addEventListener('pointerleave', (e)=>{
+    if(e.pointerType !== 'mouse') return;   // on touch the lens stays where the finger was
     mouseX = null; mouseY = null;
     scheduleLens();
   });
+
+  // labels of topics near the left/right edge open inwards, so they stay on screen
+  nodes.forEach(n=>{
+    if(!n.isTopic) return;
+    const fx = n.x / graph.clientWidth;
+    if(fx > 0.62){ n.labelEl.style.left = 'auto'; n.labelEl.style.right = '0'; n.labelEl.style.transform = 'none'; }
+    else if(fx < 0.38){ n.labelEl.style.left = '0'; n.labelEl.style.transform = 'none'; }
+  });
+
+  // phones and tablets: explain the touch gesture in the hint line, if the page has one
+  if(window.matchMedia && window.matchMedia('(hover: none)').matches){
+    const hintEl = document.querySelector('.hint');
+    if(hintEl) hintEl.textContent = 'Drag across the network \u2014 tap a name';
+  }
 
   applyLens(); // paint the resting state immediately
 
