@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" class="topic-page">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Manufacturing — Niko Nagengast</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;1,9..144,400&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="config.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="topic-wrap-wide">
+
+  <a class="back-link" href="topic-d.html">← Back to Science &amp; Work</a>
+  <h1>Advanced Manufacturing</h1>
+
+  <div class="topic-grid">
+    <img class="hero-image" src="images/topic-d-1/hero.jpg" alt="Advanced Manufacturing">
+
+    <div class="topic-copy">
+      <div class="topic-body" contenteditable="true" spellcheck="false" data-editable>
+        <p>Although I am intrigued by additive manufacturing, especially all kinds of polymer processing, any advanced manufacturing method or concept is worth exploring.</p>
+      </div>
+      <p class="edit-hint">Of particular interest to me are the conceptual idea and its realisation by combining sustainable and computational engineering paradigms.</p>
+    </div>
+  </div>
+
+  <div class="mini-graph" id="miniGraph">
+    <svg class="mini-graph-lines" viewBox="0 0 400 300" preserveAspectRatio="none">
+      <line x1="200.0" y1="50.0" x2="342.7" y2="119.1"></line>
+      <line x1="200.0" y1="50.0" x2="288.2" y2="230.9"></line>
+      <line x1="200.0" y1="50.0" x2="111.8" y2="230.9"></line>
+      <line x1="200.0" y1="50.0" x2="57.3" y2="119.1"></line>
+      <line x1="342.7" y1="119.1" x2="288.2" y2="230.9"></line>
+      <line x1="342.7" y1="119.1" x2="111.8" y2="230.9"></line>
+      <line x1="342.7" y1="119.1" x2="57.3" y2="119.1"></line>
+      <line x1="288.2" y1="230.9" x2="111.8" y2="230.9"></line>
+      <line x1="288.2" y1="230.9" x2="57.3" y2="119.1"></line>
+      <line x1="111.8" y1="230.9" x2="57.3" y2="119.1"></line>
+    </svg>
+
+    <button class="mini-node" style="left:50.0%; top:16.67%;" data-id="1"
+            data-caption="A fun project with a master’s student (Max), where the idea was to print a bionic, elastomeric infill pattern from polymer powder and then laminate it inside the mould of a surfboard fin.">
+      <img src="images/topic-d-1/node-1.jpg" alt="Gallery image 1">
+    </button>
+    <button class="mini-node" style="left:85.67%; top:39.7%;" data-id="2"
+            data-caption="Development and manufacturing of all kinds of functionalised (conductive, thermally bistable, magnetic, surface-modified) filaments for multi-material printing, 4D printing, etc.">
+      <img src="images/topic-d-1/node-2.jpg" alt="Gallery image 2">
+    </button>
+    <button class="mini-node" style="left:72.05%; top:76.97%;" data-id="3"
+            data-caption="A project where we conceptualised, manufactured, and assessed a debondable-on-demand sandwich structure based on a 3D-printed core and thermally controlled decomposition. The core can then be recycled and reprocessed.">
+      <img src="images/topic-d-1/node-3.jpg" alt="Gallery image 3">
+    </button>
+    <button class="mini-node" style="left:27.95%; top:76.97%;" data-id="4"
+            data-caption="Realisation of different elastomeric materials (thermoplastic polyurethanes, polyolefins) and geometries (TPMS, strut-based lattices, 2.5D lattices) through different polymer 3D printing processes (FFF, MJF, HSS, SLS).">
+      <img src="images/topic-d-1/node-4.jpg" alt="Gallery image 4">
+    </button>
+    <button class="mini-node" style="left:14.32%; top:39.7%;" data-id="5"
+            data-caption="All kinds of biogenic (natural fibres, different woods or wood composites, etc.) and bio-based (resins, filaments, etc.) material integration, substitution, and combination. A diverse project portfolio of computational modelling, material development, applied investigations (see the ski in the image), and innovative assessment.">
+      <img src="images/topic-d-1/node-5.jpg" alt="Gallery image 5">
+    </button>
+  </div>
+
+</div>
+
+<div class="lightbox-overlay" id="lightboxOverlay">
+  <figure class="lightbox-figure">
+    <button class="lightbox-close" id="lightboxClose">Close ✕</button>
+    <img id="lightboxImage" src="" alt="">
+    <figcaption id="lightboxCaption" contenteditable="true" spellcheck="false"></figcaption>
+  </figure>
+</div>
+
+<script src="topic.js"></script>
+<script src="topic-gallery.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>

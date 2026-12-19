@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" class="topic-page">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Craftsmanship — Niko Nagengast</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;1,9..144,400&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="config.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="topic-wrap-wide">
+
+  <a class="back-link" href="topic-c.html">← Back to Interests</a>
+  <h1>Craftsmanship</h1>
+
+  <div class="topic-grid">
+    <img class="hero-image" src="images/topic-c-3/hero.jpg" alt="Craftsmanship">
+
+    <div class="topic-copy">
+      <div class="topic-body" contenteditable="true" spellcheck="false" data-editable>
+        <p>Working at a construction and paving company after school and during my studies to finance my surf trips, I surprisingly discovered a passion for manual work.</p>
+      </div>
+      <p class="edit-hint">This even inspired me to start my own little paving business, through which people hired me to support smaller construction projects, indoors and outdoors.</p>
+    </div>
+  </div>
+
+  <div class="mini-graph" id="miniGraph">
+    <svg class="mini-graph-lines" viewBox="0 0 400 300" preserveAspectRatio="none">
+      <line x1="200.0" y1="50.0" x2="350.0" y2="150.0"></line>
+      <line x1="200.0" y1="50.0" x2="200.0" y2="250.0"></line>
+      <line x1="200.0" y1="50.0" x2="50.0" y2="150.0"></line>
+      <line x1="350.0" y1="150.0" x2="200.0" y2="250.0"></line>
+      <line x1="350.0" y1="150.0" x2="50.0" y2="150.0"></line>
+      <line x1="200.0" y1="250.0" x2="50.0" y2="150.0"></line>
+    </svg>
+
+    <button class="mini-node" style="left:50%; top:16.67%;" data-id="1"
+            data-caption="A seating area around an outdoor stone oven.">
+      <img src="images/topic-c-3/node-1.jpg" alt="Gallery image 1">
+    </button>
+    <button class="mini-node" style="left:87.5%; top:50%;" data-id="2"
+            data-caption="A circular paved outdoor area.">
+      <img src="images/topic-c-3/node-2.jpg" alt="Gallery image 2">
+    </button>
+    <button class="mini-node" style="left:50%; top:83.33%;" data-id="3"
+            data-caption="Stone staircases with a wall and a semicircular space.">
+      <img src="images/topic-c-3/node-3.jpg" alt="Gallery image 3">
+    </button>
+    <button class="mini-node" style="left:12.5%; top:50%;" data-id="4"
+            data-caption="A long paved outdoor area around a house.">
+      <img src="images/topic-c-3/node-4.jpg" alt="Gallery image 4">
+    </button>
+  </div>
+
+</div>
+
+<div class="lightbox-overlay" id="lightboxOverlay">
+  <figure class="lightbox-figure">
+    <button class="lightbox-close" id="lightboxClose">Close ✕</button>
+    <img id="lightboxImage" src="" alt="">
+    <figcaption id="lightboxCaption" contenteditable="true" spellcheck="false"></figcaption>
+  </figure>
+</div>
+
+<script src="topic.js"></script>
+<script src="topic-gallery.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>

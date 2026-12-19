@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" class="topic-page">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog — Niko Nagengast</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;1,9..144,400&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="config.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="walk-page">
+
+  <div class="subnet-header">
+    <a class="back-link" href="index.html">← Back to the network</a>
+    <h1>Blog</h1>
+    <p>A blog laid out as a random walk — a little story is hidden in each node. Click one to read it (WIP).</p>
+  </div>
+
+  <div class="walk-stage" id="walkStage">
+    <div class="walk-canvas" id="walkCanvas">
+      <svg class="walk-lines" id="walkLines"></svg>
+      <!-- nodes injected by blog-walk.js -->
+    </div>
+  </div>
+
+</div>
+
+<div class="blog-modal-overlay" id="blogModalOverlay">
+  <div class="blog-modal">
+    <button class="blog-modal-close" id="blogModalClose">Close ✕</button>
+    <p class="eyebrow">Blog</p>
+    <h2 id="blogModalTitle">Post title</h2>
+    <div class="blog-modal-body" id="blogModalBody" contenteditable="true" spellcheck="false"></div>
+  </div>
+</div>
+
+<script src="blog-walk.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Niko Nagengast — Sphere meets Line</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;1,9..144,400&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="config.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <h1 class="name">Niko Nagengast.</h1>
+  <span class="tagline">Sphere <em>meets</em> Line</span>
+</header>
+
+<p class="hint">Hover the network — click a node</p>
+
+<div class="stage">
+  <div class="graph" id="graph">
+    <svg id="lines" preserveAspectRatio="none"></svg>
+    <!-- nodes are injected by script.js -->
+  </div>
+</div>
+
+<div class="overlay" id="overlay"></div>
+<aside class="panel" id="panel">
+  <button class="close" id="panelClose">Close ✕</button>
+  <p class="eyebrow" id="panelEyebrow">Topic</p>
+  <h2 id="panelTitle">Topic A</h2>
+  <p id="panelBody">Content for this topic hasn't been added yet — come back soon.</p>
+  <a id="panelLink" class="read-more" href="#">Read more →</a>
+</aside>
+
+<nav class="corner-nav" aria-label="Site utility links">
+  <button type="button" class="corner-nav-link" data-modal="contact">Contact</button>
+  <span class="corner-nav-divider" aria-hidden="true">┃</span>
+  <button type="button" class="corner-nav-link" data-modal="cv">CV</button>
+  <span class="corner-nav-divider" aria-hidden="true">┃</span>
+  <button type="button" class="corner-nav-link" data-modal="downloads">Downloads</button>
+</nav>
+
+<div class="corner-modal-overlay" id="cornerModalOverlay">
+  <div class="corner-modal" role="dialog" aria-modal="true">
+    <button class="corner-modal-close" id="cornerModalClose">Close ✕</button>
+
+    <div class="corner-modal-panel" data-panel="contact">
+      <p class="eyebrow">Contact</p>
+      <h2>Let's talk</h2>
+      <div class="corner-modal-body" contenteditable="true" spellcheck="false" data-editable-key="contact-text">
+        <p>Just flick me an email to get in contact.</p>
+      </div>
+      <a class="corner-modal-link" href="mailto:niko.nagengast@uni-bayreuth.de">niko.nagengast@uni-bayreuth.de</a>
+      <a class="corner-modal-link" href="mailto:niko.nagengast@deakin.edu.au">niko.nagengast@deakin.edu.au</a>
+    </div>
+
+    <div class="corner-modal-panel" data-panel="cv">
+      <p class="eyebrow">CV</p>
+      <h2>Curriculum Vitae</h2>
+      <div class="corner-modal-body" contenteditable="true" spellcheck="false" data-editable-key="cv-text">
+        <p>Get familiar with my professional work and activities.</p>
+      </div>
+      <a class="corner-modal-link" href="data/CV_NN.pdf" target="_blank" rel="noopener">View CV →</a>
+    </div>
+
+    <div class="corner-modal-panel" data-panel="downloads">
+      <p class="eyebrow">Downloads</p>
+      <h2>Downloads</h2>
+      <div class="corner-modal-body" contenteditable="true" spellcheck="false" data-editable-key="downloads-text">
+        <p>Little tools and software to explore (WIP).</p>
+      </div>
+      <!--
+      <ul class="corner-modal-list">
+        <li><a href="files/portfolio.pdf" download>Portfolio (PDF) →</a></li>
+        <li><a href="files/press-kit.zip" download>Press kit (ZIP) →</a></li>
+      </ul>
+      -->
+    </div>
+  </div>
+</div>
+
+<script src="corner-nav.js"></script>
+
+<script src="script.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>

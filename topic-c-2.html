@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" class="topic-page">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Technological Explorations — Niko Nagengast</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;1,9..144,400&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="config.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="topic-wrap-wide">
+
+  <a class="back-link" href="topic-c.html">← Back to Interests</a>
+  <h1>Technological Explorations</h1>
+
+  <div class="topic-grid">
+    <img class="hero-image" src="images/topic-c-2/hero.jpg" alt="Technological Explorations">
+
+    <div class="topic-copy">
+      <div class="topic-body" contenteditable="true" spellcheck="false" data-editable>
+        <p>Having explored different skill sets throughout my studies and personal interests, I was asked, more or less by chance, to use these skills for freelance jobs.</p>
+      </div>
+      <p class="edit-hint">This allowed me to work with and for a variety of companies (Aevolution, Headis, Oberalp Group, Nordic Ecolabel, Rehau, etc.) on topics such as
+        sustainable and computational engineering.</p>
+    </div>
+  </div>
+
+  <div class="mini-graph" id="miniGraph">
+    <svg class="mini-graph-lines" viewBox="0 0 400 300" preserveAspectRatio="none">
+      <line x1="70"  y1="70"  x2="200" y2="40"></line>
+      <line x1="70"  y1="70"  x2="330" y2="90"></line>
+      <line x1="70"  y1="70"  x2="250" y2="220"></line>
+      <line x1="70"  y1="70"  x2="100" y2="230"></line>
+      <line x1="200" y1="40"  x2="330" y2="90"></line>
+      <line x1="200" y1="40"  x2="250" y2="220"></line>
+      <line x1="200" y1="40"  x2="100" y2="230"></line>
+      <line x1="330" y1="90"  x2="250" y2="220"></line>
+      <line x1="330" y1="90"  x2="100" y2="230"></line>
+      <line x1="250" y1="220" x2="100" y2="230"></line>
+    </svg>
+
+    <button class="mini-node" style="left:17.5%; top:23.3%;" data-id="1"
+            data-caption="Transferring my sustainable engineering knowledge to applied use cases: conceptualisation, data inventory, life cycle modelling, and assessment.">
+      <img src="images/topic-c-2/node-1.jpg" alt="Gallery image 1">
+    </button>
+    <button class="mini-node" style="left:50%; top:13.3%;" data-id="2"
+            data-caption="Designing and engineering simple and complex products (here a 3D printer from when they were still in their infancy, around 2012).">
+      <img src="images/topic-c-2/node-2.jpg" alt="Gallery image 2">
+    </button>
+    <button class="mini-node" style="left:82.5%; top:30%;" data-id="3"
+            data-caption="A concept sketch from when I supported a friend in realising his idea of a car-free inner city, where shared cars running on electromagnetic rails are systematically integrated into the city core (fun fact: Tesla’s Cybertruck was unveiled a couple of months later).">
+      <img src="images/topic-c-2/node-3.jpg" alt="Gallery image 3">
+    </button>
+    <button class="mini-node" style="left:62.5%; top:73.3%;" data-id="4"
+            data-caption="Exploration of algorithmic concepts – here a fungal growth algorithm. This concept was developed alongside a recyclable flooring concept for conventions.">
+      <img src="images/topic-c-2/node-4.jpg" alt="Gallery image 4">
+    </button>
+    <button class="mini-node" style="left:25%; top:76.7%;" data-id="5"
+            data-caption="Sustainability concepts, design, engineering, and assessment across multiple projects for small and medium-sized companies, supporting the sustainability consultancy Aevolution.">
+      <img src="images/topic-c-2/node-5.jpg" alt="Gallery image 5">
+    </button>
+  </div>
+
+</div>
+
+<div class="lightbox-overlay" id="lightboxOverlay">
+  <figure class="lightbox-figure">
+    <button class="lightbox-close" id="lightboxClose">Close ✕</button>
+    <img id="lightboxImage" src="" alt="">
+    <figcaption id="lightboxCaption" contenteditable="true" spellcheck="false"></figcaption>
+  </figure>
+</div>
+
+<script src="topic.js"></script>
+<script src="topic-gallery.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>

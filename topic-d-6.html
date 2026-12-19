@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" class="topic-page">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Software Engineering — Niko Nagengast</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;1,9..144,400&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="config.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="topic-wrap-wide">
+
+  <a class="back-link" href="topic-d.html">← Back to Science &amp; Work</a>
+  <h1>Software Engineering</h1>
+
+  <div class="topic-grid">
+    <img class="hero-image" src="images/topic-d-6/hero.jpg" alt="Software Engineering">
+
+    <div class="topic-copy">
+      <div class="topic-body" contenteditable="true" spellcheck="false" data-editable>
+        <p>Thanks to a good friend who did his PhD in computer science, I got hooked on creating small software tools and bigger multi-platform solutions.</p>
+      </div>
+      <p class="edit-hint">Privileged and doomed to have learned coding before the AI revolution…</p>
+    </div>
+  </div>
+
+  <div class="mini-graph" id="miniGraph">
+    <svg class="mini-graph-lines" viewBox="0 0 400 300" preserveAspectRatio="none">
+      <line x1="200.0" y1="50.0" x2="329.9" y2="100.0"></line>
+      <line x1="200.0" y1="50.0" x2="329.9" y2="200.0"></line>
+      <line x1="200.0" y1="50.0" x2="200.0" y2="250.0"></line>
+      <line x1="200.0" y1="50.0" x2="70.1" y2="200.0"></line>
+      <line x1="200.0" y1="50.0" x2="70.1" y2="100.0"></line>
+      <line x1="329.9" y1="100.0" x2="329.9" y2="200.0"></line>
+      <line x1="329.9" y1="100.0" x2="200.0" y2="250.0"></line>
+      <line x1="329.9" y1="100.0" x2="70.1" y2="200.0"></line>
+      <line x1="329.9" y1="100.0" x2="70.1" y2="100.0"></line>
+      <line x1="329.9" y1="200.0" x2="200.0" y2="250.0"></line>
+      <line x1="329.9" y1="200.0" x2="70.1" y2="200.0"></line>
+      <line x1="329.9" y1="200.0" x2="70.1" y2="100.0"></line>
+      <line x1="200.0" y1="250.0" x2="70.1" y2="200.0"></line>
+      <line x1="200.0" y1="250.0" x2="70.1" y2="100.0"></line>
+      <line x1="70.1" y1="200.0" x2="70.1" y2="100.0"></line>
+    </svg>
+
+    <button class="mini-node" style="left:50.0%; top:16.67%;" data-id="1"
+            data-caption="A software tool for teaching and understanding beam and buckling theory.">
+      <img src="images/topic-d-6/node-1.jpg" alt="Gallery image 1">
+    </button>
+    <button class="mini-node" style="left:82.47%; top:33.33%;" data-id="2"
+            data-caption="A sustainable material search and selection database management system that a master student (Alex) and I developed.">
+      <img src="images/topic-d-6/node-2.jpg" alt="Gallery image 2">
+    </button>
+    <button class="mini-node" style="left:82.47%; top:66.67%;" data-id="3"
+            data-caption="One of the many plug-in tools in my PhD software system, integrating sustainable Model-Based Systems Engineering into a heterogeneous software landscape.">
+      <img src="images/topic-d-6/node-3.jpg" alt="Gallery image 3">
+    </button>
+    <button class="mini-node" style="left:50.0%; top:83.33%;" data-id="4"
+            data-caption="A DSC and TGA (thermal analysis of materials) software tool to analyse, for example, crystallisation behaviour.">
+      <img src="images/topic-d-6/node-4.jpg" alt="Gallery image 4">
+    </button>
+    <button class="mini-node" style="left:17.52%; top:66.67%;" data-id="5"
+            data-caption="A small software tool to visualise and edit your directory structure.">
+      <img src="images/topic-d-6/node-5.jpg" alt="Gallery image 5">
+    </button>
+    <button class="mini-node" style="left:17.52%; top:33.33%;" data-id="6"
+            data-caption="A bitmap optimisation software for the functionalisation of additively manufactured structures, developed with a bachelor’s student (Fabian).">
+      <img src="images/topic-d-6/node-6.jpg" alt="Gallery image 6">
+    </button>
+  </div>
+
+</div>
+
+<div class="lightbox-overlay" id="lightboxOverlay">
+  <figure class="lightbox-figure">
+    <button class="lightbox-close" id="lightboxClose">Close ✕</button>
+    <img id="lightboxImage" src="" alt="">
+    <figcaption id="lightboxCaption" contenteditable="true" spellcheck="false"></figcaption>
+  </figure>
+</div>
+
+<script src="topic.js"></script>
+<script src="topic-gallery.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>

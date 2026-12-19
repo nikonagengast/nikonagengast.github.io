@@ -1,0 +1,37 @@
+/* ==========================================================================
+   CONFIG — colours & fonts only.
+   Change values here to re-theme the whole site. Nothing else needs touching.
+   ========================================================================== */
+:root{
+
+  /* -- palette ------------------------------------------------------------ */
+  --color-bg:          #EDEBE3;   /* page background, warm stone paper      */
+  --color-ink:         #17181C;   /* primary text — the "big black letters" */
+  --color-ink-soft:    #55574F;   /* secondary text / tagline / captions    */
+  --color-line:        #74705F;   /* connecting lines between nodes         */
+  --color-line-active: #17181C;   /* connecting lines when highlighted      */
+
+  /* node colour palette — every node picks one of these, green through brown to grey.
+     each has a precomputed light tint (used up close vs. at rest) so nothing
+     depends on the browser supporting color-mix(). */
+  --color-node-1:       #5C6E4F;  /* moss green   */
+  --color-node-1-light: #A5AF9E;
+  --color-node-2:       #7C8563;  /* sage         */
+  --color-node-2-light: #B7BCA9;
+  --color-node-3:       #8C7A5B;  /* khaki / tan  */
+  --color-node-3-light: #C0B6A5;
+  --color-node-4:       #6B5842;  /* bark brown   */
+  --color-node-4-light: #AEA397;
+  --color-node-5:       #776F63;  /* warm grey    */
+  --color-node-5-light: #B4B0A9;
+  --color-node-6:       #4F5D46;  /* deep green   */
+  --color-node-6-light: #9EA699;
+
+  /* -- type --------------------------------------------------------------- */
+  --font-display: "Fraunces", serif;           /* the "Sphere" — organic, high contrast   */
+  --font-ui:      "Space Grotesk", sans-serif; /* the "Line"   — geometric, precise       */
+
+  --size-name:    clamp(2.4rem, 6vw, 5rem);
+  --size-tagline: clamp(0.85rem, 1.4vw, 1.05rem);
+  --size-topic:   0.85rem;
+}

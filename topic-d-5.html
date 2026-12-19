@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" class="topic-page">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Measurement & Electronics — Niko Nagengast</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;1,9..144,400&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="config.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="topic-wrap-wide">
+
+  <a class="back-link" href="topic-d.html">← Back to Science &amp; Work</a>
+  <h1>Measurement & Electronics</h1>
+
+  <div class="topic-grid">
+    <img class="hero-image" src="images/topic-d-5/hero.jpg" alt="Measurement &amp; Electronics">
+
+    <div class="topic-copy">
+      <div class="topic-body" contenteditable="true" spellcheck="false" data-editable>
+        <p>For a few years now, I have been interested in exploring microelectronics and its use in our work. This includes sensing, measuring, and recording systems to assess or kinematically control objects or machines.</p>
+      </div>
+      <p class="edit-hint">Although I’m not an expert, it is unbelievably satisfying to design and test your research with non-standardised, self-designed measurement devices.</p>
+    </div>
+  </div>
+
+  <div class="mini-graph" id="miniGraph">
+    <svg class="mini-graph-lines" viewBox="0 0 400 300" preserveAspectRatio="none">
+      <line x1="200.0" y1="50.0" x2="329.9" y2="200.0"></line>
+      <line x1="200.0" y1="50.0" x2="70.1" y2="200.0"></line>
+      <line x1="329.9" y1="200.0" x2="70.1" y2="200.0"></line>
+    </svg>
+
+    <button class="mini-node" style="left:50.0%; top:16.67%;" data-id="1"
+            data-caption="My colleagues and I investigating the vibration and damping behaviour of non-linear, multi-material systems – here in the form of a surfboard fin.">
+      <img src="images/topic-d-5/node-1.jpg" alt="Gallery image 1">
+    </button>
+    <button class="mini-node" style="left:82.47%; top:66.67%;" data-id="2"
+            data-caption="A self-designed tracking system for the shear strain of cellular structures.">
+      <img src="images/topic-d-5/node-2.jpg" alt="Gallery image 2">
+    </button>
+    <button class="mini-node" style="left:17.52%; top:66.67%;" data-id="3"
+            data-caption="A master student (Flo) and I designed an oscillation detection system to determine the damping properties of cellular structures across all kinds of material and manufacturing combinations.">
+      <img src="images/topic-d-5/node-3.jpg" alt="Gallery image 3">
+    </button>
+  </div>
+
+</div>
+
+<div class="lightbox-overlay" id="lightboxOverlay">
+  <figure class="lightbox-figure">
+    <button class="lightbox-close" id="lightboxClose">Close ✕</button>
+    <img id="lightboxImage" src="" alt="">
+    <figcaption id="lightboxCaption" contenteditable="true" spellcheck="false"></figcaption>
+  </figure>
+</div>
+
+<script src="topic.js"></script>
+<script src="topic-gallery.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>

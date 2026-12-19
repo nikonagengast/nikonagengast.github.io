@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" class="topic-page">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Events — Niko Nagengast</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;1,9..144,400&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="config.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="timeline-page">
+
+<div class="subnet-header">
+  <a class="back-link" href="index.html">← Back to the network</a>
+  <h1>Events</h1>
+  <p>A timeline of selected events from my work – click and explore what’s happening.</p>
+</div>
+
+<div class="timeline-stage" id="timelineStage">
+  <div class="timeline-scroll-zone top" id="scrollZoneTop">
+    <span class="timeline-arrow">▲</span>
+  </div>
+
+  <div class="timeline-arc" id="timelineArc">
+    <svg class="timeline-lines" id="timelineLines"></svg>
+    <!-- nodes injected by timeline.js -->
+  </div>
+
+  <div class="timeline-scroll-zone bottom" id="scrollZoneBottom">
+    <span class="timeline-arrow">▼</span>
+  </div>
+</div>
+
+</div>
+
+<div class="overlay" id="overlay"></div>
+<aside class="panel" id="panel">
+  <button class="close" id="panelClose">Close ✕</button>
+  <p class="eyebrow">Event</p>
+  <h2 id="panelTitle">Event name</h2>
+  <p class="panel-date" id="panelDate"></p>
+  <div class="panel-description" id="panelBody" contenteditable="true" spellcheck="false"></div>
+</aside>
+
+<script src="timeline.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>

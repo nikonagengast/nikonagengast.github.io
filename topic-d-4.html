@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" class="topic-page">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sustainability & Innovation — Niko Nagengast</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;1,9..144,400&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="config.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="topic-wrap-wide">
+
+  <a class="back-link" href="topic-d.html">← Back to Science &amp; Work</a>
+  <h1>Sustainability & Innovation</h1>
+
+  <div class="topic-grid">
+    <img class="hero-image" src="images/topic-d-4/hero.jpg" alt="Sustainability &amp; Innovation">
+
+    <div class="topic-copy">
+      <div class="topic-body" contenteditable="true" spellcheck="false" data-editable>
+        <p>Sustainability engineering in the (product) system context covers a huge range of classical engineering tasks, (multi-objective) optimisation, and (multi-criteria) decision-making, but also visualisation, interpretation, and communication.</p>
+      </div>
+      <p class="edit-hint">My work is not limited to a specific topic. It takes an understanding of the subject’s complexity, and further innovation, to begin comprehending sustainability in all its layers.</p>
+    </div>
+  </div>
+
+  <div class="mini-graph" id="miniGraph">
+    <svg class="mini-graph-lines" viewBox="0 0 400 300" preserveAspectRatio="none">
+      <line x1="200.0" y1="50.0" x2="329.9" y2="100.0"></line>
+      <line x1="200.0" y1="50.0" x2="329.9" y2="200.0"></line>
+      <line x1="200.0" y1="50.0" x2="200.0" y2="250.0"></line>
+      <line x1="200.0" y1="50.0" x2="70.1" y2="200.0"></line>
+      <line x1="200.0" y1="50.0" x2="70.1" y2="100.0"></line>
+      <line x1="329.9" y1="100.0" x2="329.9" y2="200.0"></line>
+      <line x1="329.9" y1="100.0" x2="200.0" y2="250.0"></line>
+      <line x1="329.9" y1="100.0" x2="70.1" y2="200.0"></line>
+      <line x1="329.9" y1="100.0" x2="70.1" y2="100.0"></line>
+      <line x1="329.9" y1="200.0" x2="200.0" y2="250.0"></line>
+      <line x1="329.9" y1="200.0" x2="70.1" y2="200.0"></line>
+      <line x1="329.9" y1="200.0" x2="70.1" y2="100.0"></line>
+      <line x1="200.0" y1="250.0" x2="70.1" y2="200.0"></line>
+      <line x1="200.0" y1="250.0" x2="70.1" y2="100.0"></line>
+      <line x1="70.1" y1="200.0" x2="70.1" y2="100.0"></line>
+    </svg>
+
+    <button class="mini-node" style="left:50.0%; top:16.67%;" data-id="1"
+            data-caption="A multi-criteria decision-making framework, where my colleagues and I investigated whether recycling is meaningful by performing a complete recycling cycle of bio- and petroleum-based materials, applying a hierarchical decision-making framework, and building a standalone software tool for further use.">
+      <img src="images/topic-d-4/node-1.jpg" alt="Gallery image 1">
+    </button>
+    <button class="mini-node" style="left:82.47%; top:33.33%;" data-id="2"
+            data-caption="In my view, sustainable (product) system engineering follows the design paradigms of computability, manufacturability, and adjustability (Part I).">
+      <img src="images/topic-d-4/node-2.jpg" alt="Gallery image 2">
+    </button>
+    <button class="mini-node" style="left:82.47%; top:66.67%;" data-id="3"
+            data-caption="In my view, sustainable (product) system engineering follows the design paradigms of debondability, recyclability, and durability (Part II).">
+      <img src="images/topic-d-4/node-3.jpg" alt="Gallery image 3">
+    </button>
+    <button class="mini-node" style="left:50.0%; top:83.33%;" data-id="4"
+            data-caption="Alongside most of my work, I run projects investigating the feasibility of recycling thermoplastic materials and exploring their potential and challenges.">
+      <img src="images/topic-d-4/node-4.jpg" alt="Gallery image 4">
+    </button>
+    <button class="mini-node" style="left:17.52%; top:66.67%;" data-id="5"
+            data-caption="A computational flowchart tool my colleagues and I developed to visually program multi-domain and multi-component sustainability assessments and their temporal and spatial structure. The case study involved a debondable-on-demand sandwich structure.">
+      <img src="images/topic-d-4/node-5.jpg" alt="Gallery image 5">
+    </button>
+    <button class="mini-node" style="left:17.52%; top:33.33%;" data-id="6"
+            data-caption="A fun project with a bachelor student (Antonia), where we analysed different renewable energy options for a wakeboard cable using multi-criteria decision-making, with its sensitivity calculated via Monte Carlo simulation.">
+      <img src="images/topic-d-4/node-6.jpg" alt="Gallery image 6">
+    </button>
+  </div>
+
+</div>
+
+<div class="lightbox-overlay" id="lightboxOverlay">
+  <figure class="lightbox-figure">
+    <button class="lightbox-close" id="lightboxClose">Close ✕</button>
+    <img id="lightboxImage" src="" alt="">
+    <figcaption id="lightboxCaption" contenteditable="true" spellcheck="false"></figcaption>
+  </figure>
+</div>
+
+<script src="topic.js"></script>
+<script src="topic-gallery.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" class="topic-page">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Me — Niko Nagengast</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;1,9..144,400&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="config.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="topic-wrap-wide">
+
+  <a class="back-link" href="index.html">← Back to the network</a>
+  <h1>About Me</h1>
+
+  <div class="topic-grid">
+    <img class="hero-image" src="images/topic-a/hero.jpg" alt="Niko Nagengast">
+
+    <div class="topic-copy">
+      <div class="topic-body" contenteditable="true" spellcheck="false" data-editable>
+        <p>Born in Germany.</p>
+        <p class="edit-hint">(MCMXCII)</p>
+
+        <p>Travelling around.</p>
+        <p class="edit-hint">(often in my VW van – when it isn't broken down)</p>
+
+        <p>Loving water sports.</p>
+        <p class="edit-hint">(solid &amp; liquid)</p>
+
+        <p>Experiencing, architecting and explaining.</p>
+        <p class="edit-hint">(life)</p>
+
+        <p>Always searching.</p>
+        <p class="edit-hint">(for excitement &amp; inspiration)</p>
+      </div>
+
+      <a class="corner-modal-link" href="data/CV_NN.pdf" target="_blank" rel="noopener">Check CV for more →</a>
+    </div>
+  </div>
+
+  <div class="mini-graph" id="miniGraph">
+    <svg class="mini-graph-lines" viewBox="0 0 400 300" preserveAspectRatio="none">
+      <line x1="70"  y1="70"  x2="200" y2="40"></line>
+      <line x1="70"  y1="70"  x2="330" y2="90"></line>
+      <line x1="70"  y1="70"  x2="250" y2="220"></line>
+      <line x1="70"  y1="70"  x2="100" y2="230"></line>
+      <line x1="200" y1="40"  x2="330" y2="90"></line>
+      <line x1="200" y1="40"  x2="250" y2="220"></line>
+      <line x1="200" y1="40"  x2="100" y2="230"></line>
+      <line x1="330" y1="90"  x2="250" y2="220"></line>
+      <line x1="330" y1="90"  x2="100" y2="230"></line>
+      <line x1="250" y1="220" x2="100" y2="230"></line>
+    </svg>
+
+    <button class="mini-node" style="left:17.5%; top:23.3%;" data-id="1"
+            data-caption="Winter wonderland in Austria.">
+      <img src="images/topic-a/node-1.jpg" alt="Winter wonderland in Austria">
+    </button>
+    <button class="mini-node" style="left:50%; top:13.3%;" data-id="2"
+            data-caption="Surfing around the world.">
+      <img src="images/topic-a/node-2.jpg" alt="Surfing">
+    </button>
+    <button class="mini-node" style="left:82.5%; top:30%;" data-id="3"
+            data-caption="Searching for new challenges.">
+      <img src="images/topic-a/node-3.jpg" alt="Searching for new challenges">
+    </button>
+    <button class="mini-node" style="left:62.5%; top:73.3%;" data-id="4"
+            data-caption="My VW van – a black hole for the wallet, but a supernova for exploration (and resilience).">
+      <img src="images/topic-a/node-4.jpg" alt="My VW van">
+    </button>
+    <button class="mini-node" style="left:25%; top:76.7%;" data-id="5"
+            data-caption="Wakeskiing through the air.">
+      <img src="images/topic-a/node-5.jpg" alt="Wakeskiing">
+    </button>
+  </div>
+
+</div>
+
+<!-- lightbox: clicked gallery image comes to the foreground -->
+<div class="lightbox-overlay" id="lightboxOverlay">
+  <figure class="lightbox-figure">
+    <button class="lightbox-close" id="lightboxClose">Close ✕</button>
+    <img id="lightboxImage" src="" alt="">
+    <figcaption id="lightboxCaption" contenteditable="true" spellcheck="false"></figcaption>
+  </figure>
+</div>
+
+<script src="topic.js"></script>
+<script src="topic-gallery.js"></script>
+<script src="menu.js"></script>
+</body>
+</html>
