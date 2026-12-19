@@ -130,20 +130,41 @@
     function render(){
       const w = arc.clientWidth;
       const h = arc.clientHeight;
-      const cx = w * 0.34;
+      const small = w < 700;
+      // sizes shrink on narrow screens so nodes and text fit a phone
+      const s = Math.max(0.55, Math.min(1, w / 760));
+      // the current (centred) event sits at xCurrent; the arc bends away to the left,
+      // which leaves the right-hand side free for the event names
+      const radius = Math.min(h * 0.44, w * (small ? 0.5 : 0.42));
+      const xCurrent = w * (small ? 0.36 : 0.40);
+      const cx = xCurrent - radius;
       const cy = h / 2;
-      const radius = Math.min(w * 0.5, h * 0.46);
+
+      // node sizes first, then angles: neighbouring nodes are spaced along the arc
+      // by their sizes, so they never overlap, whatever the screen size
+      const sizeOf = (offset) => (offset === 0
+        ? CENTER_R * CENTER_BOOST
+        : Math.max(MIN_R, CENTER_R - Math.abs(offset) * STEP_R)) * s;
+      const gap = 10 * s;
+      const minStep = ANGLE_STEP_DEG * Math.PI / 180;
+      const thetas = new Array(events.length).fill(0);
+      for(let i = centerIndex + 1; i < events.length; i++){
+        const a = sizeOf(i - 1 - centerIndex), b = sizeOf(i - centerIndex);
+        thetas[i] = thetas[i-1] + Math.max(minStep, (a + b + gap) / radius);
+      }
+      for(let i = centerIndex - 1; i >= 0; i--){
+        const a = sizeOf(i + 1 - centerIndex), b = sizeOf(i - centerIndex);
+        thetas[i] = thetas[i+1] - Math.max(minStep, (a + b + gap) / radius);
+      }
 
       const positions = events.map((ev, i) => {
         const offset = i - centerIndex;
-        const visible = Math.abs(offset) <= VISIBLE_RANGE;
-        const theta = (offset * ANGLE_STEP_DEG) * Math.PI / 180;
+        const theta = thetas[i];
+        const visible = Math.abs(offset) <= VISIBLE_RANGE && Math.abs(theta) < Math.PI * 0.55;
         const x = cx + radius * Math.cos(theta);
         const y = cy + radius * Math.sin(theta);
         const isCurrent = offset === 0;
-        const size = isCurrent
-          ? CENTER_R * CENTER_BOOST
-          : Math.max(MIN_R, CENTER_R - Math.abs(offset) * STEP_R);
+        const size = sizeOf(offset);
         const opacity = visible ? Math.max(0.22, 1 - Math.abs(offset) * 0.13) : 0;
         return { x, y, size, isCurrent, visible, offset };
       });
@@ -164,13 +185,17 @@
         nodeEl.classList.toggle('current', p.isCurrent);
 
         const dateLabel = nodeEl.querySelector('.date-label');
-        dateLabel.textContent = p.size >= 16 ? formatDate(ev.dateObj, p.isCurrent) : '';
-        dateLabel.style.fontSize = p.isCurrent ? '0.72rem' : '0.6rem';
+        dateLabel.textContent = p.size >= 15 ? formatDate(ev.dateObj, p.isCurrent && p.size >= 40) : '';
+        dateLabel.style.fontSize = p.isCurrent ? (small ? '0.62rem' : '0.72rem') : '0.58rem';
 
-        labelEl.style.left = (p.x + p.size + 14) + 'px';
+        const left = p.x + p.size + 12;
+        labelEl.style.left = left + 'px';
         labelEl.style.top  = p.y + 'px';
+        labelEl.style.whiteSpace = 'normal';                       // long names wrap
+        labelEl.style.maxWidth = Math.max(90, w - left - 16) + 'px'; // instead of running off-screen
+        labelEl.style.lineHeight = '1.2';
         labelEl.style.opacity = p.opacity;
-        labelEl.style.fontSize = p.isCurrent ? '1.05rem' : '0.8rem';
+        labelEl.style.fontSize = p.isCurrent ? (small ? '0.95rem' : '1.05rem') : (small ? '0.72rem' : '0.8rem');
         labelEl.style.pointerEvents = (p.visible && p.isCurrent) ? 'auto' : 'none';
         labelEl.classList.toggle('current', p.isCurrent);
       });
@@ -186,7 +211,10 @@
     render();
     window.addEventListener('resize', render);
 
-    /* -- click the centered event to open its full description -- */
+    /* -- click the centered event (its name or its node) to open its full description -- */
+    nodeEls.forEach((el, i) => {
+      el.addEventListener('click', () => { if(i === centerIndex) openPanel(events[i], nodeEls[i]); });
+    });
     labelEls.forEach((el, i) => {
       el.addEventListener('click', () => {
         if(i !== centerIndex) return;
@@ -225,7 +253,7 @@
     overlay.addEventListener('click', closePanel);
     document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closePanel(); });
 
-    /* -- hover top/bottom edges to scroll the arc -- */
+    /* -- scrolling: arrows, mouse wheel, swipe and keyboard -- */
     function step(delta){
       const next = centerIndex + delta;
       if(next < 0 || next > events.length - 1) return;
@@ -233,19 +261,55 @@
       render();
     }
 
-    function startScroll(delta){
-      step(delta);
-      stopScroll();
-      scrollTimer = setInterval(() => step(delta), SCROLL_INTERVAL_MS);
+    // arrows: a click or tap moves one event; with a mouse, resting on an
+    // arrow keeps scrolling until the pointer leaves it
+    function bindZone(zone, delta){
+      zone.addEventListener('click', () => { stopScroll(); step(delta); });
+      zone.addEventListener('pointerenter', (e) => {
+        if(e.pointerType === 'mouse') scrollTimer = setTimeout(() => startScroll(delta), 350);
+      });
+      zone.addEventListener('pointerleave', stopScroll);
     }
     function stopScroll(){
-      if(scrollTimer){ clearInterval(scrollTimer); scrollTimer = null; }
+      if(scrollTimer){ clearInterval(scrollTimer); clearTimeout(scrollTimer); scrollTimer = null; }
     }
+    function startScroll(delta){
+      stopScroll();
+      step(delta);
+      scrollTimer = setInterval(() => step(delta), SCROLL_INTERVAL_MS);
+    }
+    bindZone(zoneTop, -1);
+    bindZone(zoneBottom, 1);
 
-    zoneTop.addEventListener('mouseenter', () => startScroll(-1));
-    zoneTop.addEventListener('mouseleave', stopScroll);
-    zoneBottom.addEventListener('mouseenter', () => startScroll(1));
-    zoneBottom.addEventListener('mouseleave', stopScroll);
+    // mouse wheel / trackpad: one event per notch
+    let wheelLock = 0;
+    stage.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      const now = Date.now();
+      if(now - wheelLock < 280 || Math.abs(e.deltaY) < 4) return;
+      wheelLock = now;
+      step(e.deltaY > 0 ? 1 : -1);
+    }, { passive:false });
+
+    // touch: swipe up or down on the arc
+    let swipeY = null;
+    stage.style.touchAction = 'none';
+    stage.addEventListener('pointerdown', (e) => { if(e.pointerType !== 'mouse') swipeY = e.clientY; });
+    stage.addEventListener('pointerup', (e) => {
+      if(swipeY === null) return;
+      const dy = e.clientY - swipeY; swipeY = null;
+      if(Math.abs(dy) < 30) return;                       // a tap, not a swipe
+      const steps = Math.max(1, Math.min(3, Math.round(Math.abs(dy) / 70)));
+      for(let k = 0; k < steps; k++) step(dy < 0 ? 1 : -1); // swipe up = later events
+    });
+    stage.addEventListener('pointercancel', () => { swipeY = null; });
+
+    // keyboard: arrow up / down
+    document.addEventListener('keydown', (e) => {
+      if(panel.classList.contains('open')) return;
+      if(e.key === 'ArrowUp'){ e.preventDefault(); step(-1); }
+      if(e.key === 'ArrowDown'){ e.preventDefault(); step(1); }
+    });
   }
 
 })();
